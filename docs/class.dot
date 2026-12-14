@@ -1,0 +1,27 @@
+digraph C {
+graph [rankdir=TB,bgcolor="white",pad=0.2,nodesep=0.4,ranksep=0.65,splines=polyline];
+node [shape=record,style=filled,fontname="Times New Roman",fontsize=12,color="#2F5597",fillcolor="#F7FBFF"];
+edge [fontname="Times New Roman",fontsize=10,color="#555555",labeldistance=2.1];
+request [label="{PurchaseRequest|- id : UUID\l- number : String\l- status : RequestStatus\l- createdAt : Instant\l- revision : int\l- /totalAmount : BigDecimal\l|+ submit()\l+ calculateTotal() : BigDecimal\l+ recordDecision(approval)\l+ formOrder(supplier) : PurchaseOrder\l}"];
+user [label="{User|- id : UUID\l- login : String\l- active : boolean\l- role : UserRole\l}"];
+dept [label="{Department|- id : UUID\l- name : String\l}"];
+item [label="{RequestItem|- id : UUID\l- name : String\l- quantity : BigDecimal\l- unitPrice : BigDecimal\l|+ lineTotal() : BigDecimal\l}"];
+approval [label="{Approval|- id : UUID\l- revision : int\l- stage : ApprovalStage\l- decision : Decision\l- comment : String\l- decidedAt : Instant\l}"];
+order [label="{PurchaseOrder|- id : UUID\l- number : String\l- status : OrderStatus\l- createdAt : Instant\l}"];
+supplier [label="{Supplier|- id : UUID\l- name : String\l- taxId : String\l- active : boolean\l|+ deactivate()\l}"];
+event [label="{RequestEvent|- id : UUID\l- occurredAt : Instant\l- action : String\l- result : String\l- revision : int\l}"];
+request -> user [tailport=nw,headport=n,taillabel="0..*",headlabel="1",label="автор",arrowhead=none];
+request -> dept [tailport=n,headport=n,taillabel="0..*",headlabel="1",label="подразделение",arrowhead=none];
+request -> item [tailport=ne,headport=n,taillabel="1",headlabel="0..*",label="позиции",dir=both,arrowtail=diamond,arrowhead=none];
+request -> approval [tailport=sw,headport=n,taillabel="1",headlabel="0..*",label="решения",arrowhead=none];
+request -> order [tailport=s,headport=n,taillabel="1",headlabel="0..1",label="заказ",arrowhead=none];
+request -> event [tailport=se,headport=n,taillabel="1",headlabel="0..*",label="история действий",arrowhead=none];
+approval -> user [taillabel="0..*",headlabel="1",label="согласующий",arrowhead=none,constraint=false];
+order -> supplier [taillabel="0..*",headlabel="1",label="поставщик",arrowhead=none];
+event -> user [taillabel="0..*",headlabel="1",label="исполнитель",arrowhead=none,constraint=false];
+{rank=same; user; dept; item;}
+{rank=same; approval; order; event;}
+user -> approval [style=invis];
+dept -> order [style=invis];
+item -> event [style=invis];
+}

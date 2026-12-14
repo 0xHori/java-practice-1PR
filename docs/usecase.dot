@@ -1,0 +1,40 @@
+digraph U {
+graph [rankdir=LR,bgcolor="white",pad=0.25,nodesep=0.3,ranksep=0.6,splines=polyline];
+node [fontname="Times New Roman",fontsize=13,color="#2F5597",style=filled,fillcolor="#F7FBFF"];
+edge [fontname="Times New Roman",fontsize=10,color="#666666"];
+employee [shape=box,label="«actor»\nСотрудник"];
+manager [shape=box,label="«actor»\nРуководитель"];
+finance [shape=box,label="«actor»\nФинансовый контролёр"];
+buyer [shape=box,label="«actor»\nСпециалист по закупкам"];
+admin [shape=box,label="«actor»\nАдминистратор"];
+subgraph cluster_system {
+ label="Корпоративная система управления закупочными заявками";
+ fontname="Times New Roman";fontsize=15;color="#2F5597";style=rounded;
+ node [shape=ellipse,fillcolor="#EAF2F8"];
+ create [label="Создать заявку"];
+ edit [label="Изменить заявку"];
+ items [label="Изменить позиции"];
+ submit [label="Отправить\nна согласование"];
+ decide [label="Принять решение"];
+ revise [label="Запросить доработку"];
+ history [label="Просмотреть историю"];
+ form [label="Сформировать заказ"];
+ select [label="Выбрать поставщика"];
+}
+employee -> create [dir=none];
+employee -> edit [dir=none];
+employee -> items [dir=none];
+employee -> submit [dir=none];
+employee -> history [dir=none];
+manager -> decide [dir=none];
+manager -> revise [dir=none];
+manager -> history [dir=none];
+finance -> decide [dir=none];
+finance -> revise [dir=none];
+finance -> history [dir=none];
+buyer -> form [dir=none];
+buyer -> select [dir=none];
+buyer -> history [dir=none];
+admin -> history [dir=none];
+form -> select [label="«include»",style=dashed,arrowhead=open];
+}
